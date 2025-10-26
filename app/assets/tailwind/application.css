@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    @apply text-slate-900;
+  }
+
+  body {
+    @apply bg-slate-50;
+  }
+
+  h1 {
+    @apply text-3xl font-medium tracking-wide mt-8;
+  }
+
+  h2 {
+    @apply text-2xl font-extralight tracking-wide mt-8;
+  }
+
+  h3 {
+    @apply text-lg font-medium tracking-wide mt-4;
+  }
+
+  p {
+    @apply mt-2;
+  }
+
+  .btn {
+    /* Base */
+    @apply bg-emerald-300 text-emerald-700 border border-emerald-400;
+    @apply rounded-md;
+    @apply py-2 px-4;
+    /* Hover */
+    @apply hover:bg-emerald-200;
+    /* Press */
+    @apply active:relative active:top-1 active:left-1;
+  }
+}
