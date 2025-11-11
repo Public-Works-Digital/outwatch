@@ -65,7 +65,7 @@ group :test do
   # Capybara for system tests
   gem "capybara", "~> 3.40"
   gem "selenium-webdriver", "~> 4.21"
-  gem "shoulda-matchers", "~> 6.0"
+  gem "shoulda-matchers", "~> 7.0"
   gem "database_cleaner-active_record", "~> 2.1"
 end
 
