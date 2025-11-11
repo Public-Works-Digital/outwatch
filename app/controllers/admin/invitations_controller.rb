@@ -15,8 +15,9 @@ class Admin::InvitationsController < Admin::BaseController
   end
 
   def create
-    @invitation = @municipality.invitations.build(invitation_params)
+    @invitation = @municipality.invitations.build(safe_invitation_params)
     @invitation.inviter = current_user
+    @invitation.role = determine_invitation_role
 
     if @invitation.save
       # TODO: Send invitation email
@@ -71,12 +72,23 @@ class Admin::InvitationsController < Admin::BaseController
     end
   end
 
-  def invitation_params
+  # Only permit safe parameters - no role in mass assignment
+  def safe_invitation_params
+    params.require(:invitation).permit(:email)
+  end
+
+  # Explicitly determine and validate the role
+  def determine_invitation_role
     if current_user.site_admin?
-      params.require(:invitation).permit(:email, :role)
+      # Site admins can choose between user and municipality_admin roles
+      requested_role = params.dig(:invitation, :role)
+      allowed_roles = ['user', 'municipality_admin']
+
+      # Validate and return the role, defaulting to municipality_admin if invalid
+      allowed_roles.include?(requested_role) ? requested_role : 'municipality_admin'
     else
-      # Municipality admins can only invite other municipality admins or regular users
-      params.require(:invitation).permit(:email).merge(role: 'municipality_admin')
+      # Municipality admins can only invite other municipality admins
+      'municipality_admin'
     end
   end
 end

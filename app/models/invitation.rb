@@ -15,6 +15,7 @@ class Invitation < ApplicationRecord
   validates :role, presence: true
   validates :expires_at, presence: true
   validate :inviter_can_invite
+  validate :role_is_invitable
 
   # Callbacks
   before_validation :generate_token, on: :create
@@ -76,12 +77,18 @@ class Invitation < ApplicationRecord
   def inviter_can_invite
     return if inviter.blank?
 
-    if role == 'site_admin'
-      errors.add(:role, 'only site admins can invite other site admins') unless inviter.site_admin?
-    elsif role == 'municipality_admin'
+    if role == 'municipality_admin'
       unless inviter.site_admin? || (inviter.municipality_admin? && inviter.municipality_id == municipality_id)
         errors.add(:role, 'you cannot invite admins to this municipality')
       end
+    end
+  end
+
+  def role_is_invitable
+    # Site admins should never be created through invitations
+    # They should only be created through seeds or console
+    if role == 'site_admin'
+      errors.add(:role, 'cannot invite site admins through the invitation system')
     end
   end
 end

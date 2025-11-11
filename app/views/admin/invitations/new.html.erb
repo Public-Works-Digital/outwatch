@@ -25,14 +25,14 @@
           <%= form.label :role, class: "block text-sm font-medium text-gray-700 mb-2" %>
           <%= form.select :role,
               options_for_select([
-                ['Municipality Administrator', 'municipality_admin'],
-                ['Site Administrator', 'site_admin']
-              ]),
-              { prompt: 'Select a role' },
+                ['Regular User', 'user'],
+                ['Municipality Administrator', 'municipality_admin']
+              ], 'municipality_admin'),
+              {},
               { class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500", required: true } %>
           <p class="text-xs text-gray-500 mt-1">
-            <strong>Municipality Administrator:</strong> Can manage users and invitations for this municipality.<br>
-            <strong>Site Administrator:</strong> Can manage all municipalities and system settings.
+            <strong>Regular User:</strong> Can access the municipality but requires verification to perform actions.<br>
+            <strong>Municipality Administrator:</strong> Can manage users and invitations for this municipality.
           </p>
         </div>
       <% else %>
