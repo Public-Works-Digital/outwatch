@@ -1,6 +1,6 @@
 class Admin::MunicipalitiesController < Admin::BaseController
   before_action :require_site_admin!
-  before_action :set_municipality, only: [:show, :edit, :update, :destroy]
+  before_action :set_municipality, only: [ :show, :edit, :update, :destroy ]
 
   def index
     @municipalities = Municipality.all.order(:name)
@@ -20,7 +20,7 @@ class Admin::MunicipalitiesController < Admin::BaseController
     @municipality = Municipality.new(municipality_params)
 
     if @municipality.save
-      redirect_to admin_municipality_path(@municipality), notice: 'Municipality was successfully created.'
+      redirect_to admin_municipality_path(@municipality), notice: "Municipality was successfully created."
     else
       render :new, status: :unprocessable_entity
     end
@@ -31,7 +31,7 @@ class Admin::MunicipalitiesController < Admin::BaseController
 
   def update
     if @municipality.update(municipality_params)
-      redirect_to admin_municipality_path(@municipality), notice: 'Municipality was successfully updated.'
+      redirect_to admin_municipality_path(@municipality), notice: "Municipality was successfully updated."
     else
       render :edit, status: :unprocessable_entity
     end
@@ -40,9 +40,9 @@ class Admin::MunicipalitiesController < Admin::BaseController
   def destroy
     if @municipality.users.empty?
       @municipality.destroy
-      redirect_to admin_municipalities_path, notice: 'Municipality was successfully deleted.'
+      redirect_to admin_municipalities_path, notice: "Municipality was successfully deleted."
     else
-      redirect_to admin_municipality_path(@municipality), alert: 'Cannot delete municipality with existing users.'
+      redirect_to admin_municipality_path(@municipality), alert: "Cannot delete municipality with existing users."
     end
   end
 

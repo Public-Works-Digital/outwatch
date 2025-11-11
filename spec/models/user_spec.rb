@@ -36,13 +36,13 @@ RSpec.describe User, type: :model do
 
     describe '.verified' do
       it 'returns only verified users' do
-        expect(User.verified).to match_array([verified_user1, verified_user2])
+        expect(User.verified).to match_array([ verified_user1, verified_user2 ])
       end
     end
 
     describe '.unverified' do
       it 'returns only unverified users' do
-        expect(User.unverified).to match_array([unverified_user1, unverified_user2])
+        expect(User.unverified).to match_array([ unverified_user1, unverified_user2 ])
       end
     end
   end

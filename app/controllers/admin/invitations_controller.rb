@@ -1,6 +1,6 @@
 class Admin::InvitationsController < Admin::BaseController
   before_action :set_municipality
-  before_action :set_invitation, only: [:destroy, :resend]
+  before_action :set_invitation, only: [ :destroy, :resend ]
   before_action :authorize_invitation_management
 
   def index
@@ -68,7 +68,7 @@ class Admin::InvitationsController < Admin::BaseController
 
   def authorize_invitation_management
     unless current_user.can_manage_municipality?(@municipality)
-      redirect_to root_path, alert: 'You are not authorized to manage invitations for this municipality.'
+      redirect_to root_path, alert: "You are not authorized to manage invitations for this municipality."
     end
   end
 
@@ -82,13 +82,13 @@ class Admin::InvitationsController < Admin::BaseController
     if current_user.site_admin?
       # Site admins can choose between user and municipality_admin roles
       requested_role = params.dig(:invitation, :role)
-      allowed_roles = ['user', 'municipality_admin']
+      allowed_roles = [ "user", "municipality_admin" ]
 
       # Validate and return the role, defaulting to municipality_admin if invalid
-      allowed_roles.include?(requested_role) ? requested_role : 'municipality_admin'
+      allowed_roles.include?(requested_role) ? requested_role : "municipality_admin"
     else
       # Municipality admins can only invite other municipality admins
-      'municipality_admin'
+      "municipality_admin"
     end
   end
 end

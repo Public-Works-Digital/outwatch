@@ -19,14 +19,14 @@ class ApplicationController < ActionController::Base
   def require_site_admin!
     authenticate_user!
     unless current_user&.site_admin?
-      redirect_to root_path, alert: 'You must be a site administrator to access this page.'
+      redirect_to root_path, alert: "You must be a site administrator to access this page."
     end
   end
 
   def require_municipality_admin!
     authenticate_user!
     unless current_user&.municipality_admin? || current_user&.site_admin?
-      redirect_to root_path, alert: 'You must be a municipality administrator to access this page.'
+      redirect_to root_path, alert: "You must be a municipality administrator to access this page."
     end
   end
 end

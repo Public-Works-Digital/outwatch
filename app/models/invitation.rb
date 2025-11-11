@@ -1,6 +1,6 @@
 class Invitation < ApplicationRecord
   belongs_to :municipality
-  belongs_to :inviter, class_name: 'User'
+  belongs_to :inviter, class_name: "User"
 
   # Role definitions - matching User model
   enum :role, {
@@ -22,9 +22,9 @@ class Invitation < ApplicationRecord
   before_validation :set_expiration, on: :create
 
   # Scopes
-  scope :pending, -> { where(accepted_at: nil).where('expires_at > ?', Time.current) }
+  scope :pending, -> { where(accepted_at: nil).where("expires_at > ?", Time.current) }
   scope :accepted, -> { where.not(accepted_at: nil) }
-  scope :expired, -> { where(accepted_at: nil).where('expires_at <= ?', Time.current) }
+  scope :expired, -> { where(accepted_at: nil).where("expires_at <= ?", Time.current) }
 
   # Instance methods
   def pending?
@@ -77,9 +77,9 @@ class Invitation < ApplicationRecord
   def inviter_can_invite
     return if inviter.blank?
 
-    if role == 'municipality_admin'
+    if role == "municipality_admin"
       unless inviter.site_admin? || (inviter.municipality_admin? && inviter.municipality_id == municipality_id)
-        errors.add(:role, 'you cannot invite admins to this municipality')
+        errors.add(:role, "you cannot invite admins to this municipality")
       end
     end
   end
@@ -87,8 +87,8 @@ class Invitation < ApplicationRecord
   def role_is_invitable
     # Site admins should never be created through invitations
     # They should only be created through seeds or console
-    if role == 'site_admin'
-      errors.add(:role, 'cannot invite site admins through the invitation system')
+    if role == "site_admin"
+      errors.add(:role, "cannot invite site admins through the invitation system")
     end
   end
 end

@@ -6,7 +6,7 @@ class User < ApplicationRecord
 
   # Associations
   belongs_to :municipality, optional: true
-  has_many :sent_invitations, class_name: 'Invitation', foreign_key: 'inviter_id', dependent: :destroy
+  has_many :sent_invitations, class_name: "Invitation", foreign_key: "inviter_id", dependent: :destroy
 
   # Role definitions
   enum :role, {
@@ -21,7 +21,7 @@ class User < ApplicationRecord
   def pending_site_admin_invitation?
     # Check if there's a pending site admin invitation for this email
     return false if email.blank?
-    Invitation.pending.where(email: email, role: 'site_admin').exists?
+    Invitation.pending.where(email: email, role: "site_admin").exists?
   end
 
   # Scopes for verification status
@@ -30,7 +30,7 @@ class User < ApplicationRecord
 
   # Scopes for roles within a municipality
   scope :in_municipality, ->(municipality) { where(municipality: municipality) }
-  scope :admins, -> { where(role: [:municipality_admin, :site_admin]) }
+  scope :admins, -> { where(role: [ :municipality_admin, :site_admin ]) }
 
   # Verification methods
   def verify!

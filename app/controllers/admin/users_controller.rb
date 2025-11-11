@@ -1,6 +1,6 @@
 class Admin::UsersController < Admin::BaseController
   before_action :set_municipality
-  before_action :set_user, only: [:show, :verify, :unverify, :promote, :demote]
+  before_action :set_user, only: [ :show, :verify, :unverify, :promote, :demote ]
   before_action :authorize_user_management
 
   def index
@@ -37,7 +37,7 @@ class Admin::UsersController < Admin::BaseController
 
   def promote
     if current_user.site_admin? && @user != current_user
-      @user.update!(role: 'municipality_admin')
+      @user.update!(role: "municipality_admin")
       redirect_to admin_municipality_users_path(@municipality),
                   notice: "#{@user.email} is now a municipality administrator."
     else
@@ -48,7 +48,7 @@ class Admin::UsersController < Admin::BaseController
 
   def demote
     if current_user.site_admin? && @user != current_user
-      @user.update!(role: 'user')
+      @user.update!(role: "user")
       redirect_to admin_municipality_users_path(@municipality),
                   notice: "#{@user.email} is now a regular user."
     else
@@ -73,7 +73,7 @@ class Admin::UsersController < Admin::BaseController
 
   def authorize_user_management
     unless current_user.can_manage_municipality?(@municipality)
-      redirect_to root_path, alert: 'You are not authorized to manage users for this municipality.'
+      redirect_to root_path, alert: "You are not authorized to manage users for this municipality."
     end
   end
 end

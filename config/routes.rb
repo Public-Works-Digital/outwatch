@@ -1,19 +1,19 @@
 Rails.application.routes.draw do
   devise_for :users, controllers: {
-    registrations: 'users/registrations',
-    sessions: 'users/sessions'
+    registrations: "users/registrations",
+    sessions: "users/sessions"
   }
 
   # Invitation acceptance routes
-  get 'invitations/:token', to: 'invitations#show', as: :invitation
-  post 'invitations/:token/accept', to: 'invitations#accept', as: :accept_invitation
+  get "invitations/:token", to: "invitations#show", as: :invitation
+  post "invitations/:token/accept", to: "invitations#accept", as: :accept_invitation
 
   # Admin namespace
   namespace :admin do
-    get '/', to: 'dashboard#index', as: :dashboard
+    get "/", to: "dashboard#index", as: :dashboard
 
     resources :municipalities do
-      resources :users, only: [:index, :show] do
+      resources :users, only: [ :index, :show ] do
         member do
           patch :verify
           patch :unverify
@@ -22,7 +22,7 @@ Rails.application.routes.draw do
         end
       end
 
-      resources :invitations, only: [:index, :new, :create, :destroy] do
+      resources :invitations, only: [ :index, :new, :create, :destroy ] do
         member do
           post :resend
         end

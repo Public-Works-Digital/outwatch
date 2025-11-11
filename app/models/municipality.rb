@@ -5,7 +5,7 @@ class Municipality < ApplicationRecord
 
   # Validations
   validates :name, presence: true, uniqueness: true
-  validates :slug, presence: true, uniqueness: true, format: { with: /\A[a-z0-9-]+\z/, message: 'must contain only lowercase letters, numbers, and hyphens' }
+  validates :slug, presence: true, uniqueness: true, format: { with: /\A[a-z0-9-]+\z/, message: "must contain only lowercase letters, numbers, and hyphens" }
 
   # Callbacks
   before_validation :generate_slug, if: -> { slug.blank? && name.present? }

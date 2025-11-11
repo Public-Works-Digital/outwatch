@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
 class Users::RegistrationsController < Devise::RegistrationsController
-  before_action :configure_sign_up_params, only: [:create]
-  before_action :configure_account_update_params, only: [:update]
-  before_action :load_municipalities, only: [:new, :create]
+  before_action :configure_sign_up_params, only: [ :create ]
+  before_action :configure_account_update_params, only: [ :update ]
+  before_action :load_municipalities, only: [ :new, :create ]
 
   # GET /resource/sign_up
   def new
@@ -71,12 +71,12 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   # If you have extra params to permit, append them to the sanitizer.
   def configure_sign_up_params
-    devise_parameter_sanitizer.permit(:sign_up, keys: [:municipality_id])
+    devise_parameter_sanitizer.permit(:sign_up, keys: [ :municipality_id ])
   end
 
   # If you have extra params to permit, append them to the sanitizer.
   def configure_account_update_params
-    devise_parameter_sanitizer.permit(:account_update, keys: [:municipality_id])
+    devise_parameter_sanitizer.permit(:account_update, keys: [ :municipality_id ])
   end
 
   # The path used after sign up.

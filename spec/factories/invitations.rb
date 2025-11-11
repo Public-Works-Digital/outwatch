@@ -3,7 +3,7 @@ FactoryBot.define do
     email { Faker::Internet.unique.email }
     token { SecureRandom.urlsafe_base64 }
     association :municipality
-    association :inviter, factory: [:user, :site_admin]
+    association :inviter, factory: [ :user, :site_admin ]
     role { "municipality_admin" }
     accepted_at { nil }
     expires_at { 7.days.from_now }
