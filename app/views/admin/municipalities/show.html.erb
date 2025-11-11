@@ -1,0 +1,97 @@
+<div class="container mx-auto px-4 py-8">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold"><%= @municipality.name %></h1>
+    <div>
+      <%= link_to "Edit", edit_admin_municipality_path(@municipality), class: "bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 mr-2" %>
+      <%= link_to "Back to List", admin_municipalities_path, class: "text-gray-600 hover:text-gray-800" %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+    <div class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-xl font-semibold mb-4">Municipality Details</h2>
+      <dl class="space-y-2">
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Name</dt>
+          <dd class="text-lg"><%= @municipality.name %></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Slug</dt>
+          <dd class="text-lg font-mono"><%= @municipality.slug %></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Status</dt>
+          <dd>
+            <span class="px-2 py-1 text-sm rounded-full <%= @municipality.active? ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800' %>">
+              <%= @municipality.active? ? 'Active' : 'Inactive' %>
+            </span>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Created</dt>
+          <dd class="text-sm"><%= @municipality.created_at.strftime("%B %d, %Y") %></dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-xl font-semibold mb-4">Statistics</h2>
+      <dl class="space-y-2">
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Total Users</dt>
+          <dd class="text-2xl font-bold text-blue-600"><%= @users.count %></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Administrators</dt>
+          <dd class="text-2xl font-bold text-purple-600"><%= @admins.count %></dd>
+        </div>
+        <div>
+          <dt class="text-sm font-medium text-gray-500">Pending Invitations</dt>
+          <dd class="text-2xl font-bold text-yellow-600"><%= @pending_invitations.count %></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-semibold">Recent Users</h3>
+        <%= link_to "View All", admin_municipality_users_path(@municipality), class: "text-blue-500 hover:text-blue-700 text-sm" %>
+      </div>
+      <% if @users.any? %>
+        <ul class="space-y-2">
+          <% @users.limit(5).order(created_at: :desc).each do |user| %>
+            <li class="flex justify-between items-center py-2 border-b">
+              <div>
+                <div class="text-sm font-medium"><%= user.email %></div>
+                <div class="text-xs text-gray-500">
+                  <%= user.role.humanize %>
+                  <% if user.verified? %>
+                    <span class="text-green-600">• Verified</span>
+                  <% else %>
+                    <span class="text-yellow-600">• Unverified</span>
+                  <% end %>
+                </div>
+              </div>
+              <%= link_to "View", admin_municipality_user_path(@municipality, user), class: "text-blue-500 hover:text-blue-700 text-sm" %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="text-gray-500">No users yet.</p>
+      <% end %>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-semibold">Actions</h3>
+      </div>
+      <div class="space-y-2">
+        <%= link_to "Manage Users", admin_municipality_users_path(@municipality), class: "block w-full bg-blue-500 text-white px-4 py-2 rounded text-center hover:bg-blue-600" %>
+        <%= link_to "Manage Invitations", admin_municipality_invitations_path(@municipality), class: "block w-full bg-green-500 text-white px-4 py-2 rounded text-center hover:bg-green-600" %>
+        <%= link_to "Invite Administrator", new_admin_municipality_invitation_path(@municipality), class: "block w-full bg-purple-500 text-white px-4 py-2 rounded text-center hover:bg-purple-600" %>
+      </div>
+    </div>
+  </div>
+</div>

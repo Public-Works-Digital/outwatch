@@ -1,0 +1,27 @@
+<% if Rails.env.development? %>
+  <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+    <h3 class="font-semibold text-yellow-900 mb-2">
+      📧 Development Email Helper
+    </h3>
+    <p class="text-sm text-yellow-800 mb-3">
+      In development, emails will open in a new browser tab automatically.
+      You can also use the direct links below to test invitation acceptance.
+    </p>
+
+    <% if @pending_invitations.any? %>
+      <h4 class="font-medium text-yellow-900 mt-4 mb-2">Direct Invitation Links (for testing):</h4>
+      <div class="space-y-2">
+        <% @pending_invitations.each do |invitation| %>
+          <div class="bg-white rounded p-2 text-xs">
+            <div class="font-mono text-gray-700">
+              <%= invitation.email %> (<%= invitation.role.humanize %>)
+            </div>
+            <%= link_to invitation_url(token: invitation.token), invitation_url(token: invitation.token),
+                target: "_blank",
+                class: "text-blue-600 hover:text-blue-800 text-xs break-all" %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

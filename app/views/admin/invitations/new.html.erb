@@ -1,0 +1,65 @@
+<div class="container mx-auto px-4 py-8 max-w-2xl">
+  <h1 class="text-3xl font-bold mb-6">Send Invitation - <%= @municipality.name %></h1>
+
+  <%= form_with(model: [@municipality, @invitation], url: admin_municipality_invitations_path(@municipality), local: true) do |form| %>
+    <% if @invitation.errors.any? %>
+      <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+        <h2 class="font-bold"><%= pluralize(@invitation.errors.count, "error") %> prohibited this invitation from being sent:</h2>
+        <ul class="mt-2 list-disc list-inside">
+          <% @invitation.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="mb-4">
+        <%= form.label :email, class: "block text-sm font-medium text-gray-700 mb-2" %>
+        <%= form.email_field :email, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500", required: true, placeholder: "user@example.com" %>
+        <p class="text-xs text-gray-500 mt-1">Enter the email address of the person you want to invite.</p>
+      </div>
+
+      <% if current_user.site_admin? %>
+        <div class="mb-6">
+          <%= form.label :role, class: "block text-sm font-medium text-gray-700 mb-2" %>
+          <%= form.select :role,
+              options_for_select([
+                ['Municipality Administrator', 'municipality_admin'],
+                ['Site Administrator', 'site_admin']
+              ]),
+              { prompt: 'Select a role' },
+              { class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500", required: true } %>
+          <p class="text-xs text-gray-500 mt-1">
+            <strong>Municipality Administrator:</strong> Can manage users and invitations for this municipality.<br>
+            <strong>Site Administrator:</strong> Can manage all municipalities and system settings.
+          </p>
+        </div>
+      <% else %>
+        <div class="mb-6">
+          <p class="text-sm text-gray-700">
+            This invitation will grant <strong>Municipality Administrator</strong> privileges for <%= @municipality.name %>.
+          </p>
+          <p class="text-xs text-gray-500 mt-2">
+            Municipality administrators can manage users and send invitations within their municipality.
+          </p>
+        </div>
+      <% end %>
+
+      <div class="bg-blue-50 border border-blue-200 rounded p-4 mb-6">
+        <h3 class="font-semibold text-blue-900 mb-2">What happens next?</h3>
+        <ul class="text-sm text-blue-800 space-y-1">
+          <li>• The recipient will receive an email with an invitation link</li>
+          <li>• They will need to sign up or sign in with the invited email address</li>
+          <li>• The invitation will expire in 7 days if not accepted</li>
+          <li>• Once accepted, they will have the assigned role immediately</li>
+        </ul>
+      </div>
+
+      <div class="flex justify-between">
+        <%= form.submit "Send Invitation", class: "bg-blue-500 text-white px-6 py-2 rounded hover:bg-blue-600" %>
+        <%= link_to "Cancel", admin_municipality_invitations_path(@municipality), class: "text-gray-600 hover:text-gray-800" %>
+      </div>
+    </div>
+  <% end %>
+</div>

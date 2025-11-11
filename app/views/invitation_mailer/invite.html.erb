@@ -1,0 +1,37 @@
+<h1>You're invited to join <%= @municipality.name %>!</h1>
+
+<p>Hello,</p>
+
+<p>
+  <%= @inviter.email %> has invited you to join <%= @municipality.name %> as a <strong><%= @invitation.role.humanize %></strong>.
+</p>
+
+<p>
+  To accept this invitation, please click the link below:
+</p>
+
+<p>
+  <%= link_to "Accept Invitation", @invitation_url, style: "display: inline-block; padding: 10px 20px; background-color: #4CAF50; color: white; text-decoration: none; border-radius: 5px;" %>
+</p>
+
+<p>
+  Or copy and paste this URL into your browser:<br>
+  <%= @invitation_url %>
+</p>
+
+<p>
+  <strong>Note:</strong> This invitation will expire on <%= @invitation.expires_at.strftime("%B %d, %Y at %I:%M %p") %>.
+</p>
+
+<p>
+  <em>✓ Accepting this invitation will automatically verify your account.</em>
+</p>
+
+<p>
+  If you didn't expect this invitation, you can safely ignore this email.
+</p>
+
+<p>
+  Best regards,<br>
+  The <%= @municipality.name %> Team
+</p>

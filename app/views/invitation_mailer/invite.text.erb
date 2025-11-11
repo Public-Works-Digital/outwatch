@@ -1,0 +1,17 @@
+You're invited to join <%= @municipality.name %>!
+
+Hello,
+
+<%= @inviter.email %> has invited you to join <%= @municipality.name %> as a <%= @invitation.role.humanize %>.
+
+To accept this invitation, please visit the following URL:
+<%= @invitation_url %>
+
+Note: This invitation will expire on <%= @invitation.expires_at.strftime("%B %d, %Y at %I:%M %p") %>.
+
+✓ Accepting this invitation will automatically verify your account.
+
+If you didn't expect this invitation, you can safely ignore this email.
+
+Best regards,
+The <%= @municipality.name %> Team

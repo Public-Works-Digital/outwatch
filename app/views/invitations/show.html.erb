@@ -1,0 +1,87 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-md w-full space-y-8">
+    <div>
+      <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+        You're Invited!
+      </h2>
+      <p class="mt-2 text-center text-sm text-gray-600">
+        You've been invited to join <strong><%= @municipality.name %></strong>
+      </p>
+    </div>
+
+    <div class="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
+      <div class="space-y-6">
+        <div>
+          <h3 class="text-lg font-medium text-gray-900">Invitation Details</h3>
+          <dl class="mt-4 space-y-4">
+            <div>
+              <dt class="text-sm font-medium text-gray-500">Municipality</dt>
+              <dd class="text-base text-gray-900"><%= @municipality.name %></dd>
+            </div>
+            <div>
+              <dt class="text-sm font-medium text-gray-500">Invited as</dt>
+              <dd class="text-base text-gray-900">
+                <span class="px-2 py-1 text-sm font-semibold rounded-full bg-blue-100 text-blue-800">
+                  <%= @invitation.role.humanize %>
+                </span>
+                <span class="text-xs text-green-600 ml-2">✓ Auto-verified</span>
+              </dd>
+            </div>
+            <div>
+              <dt class="text-sm font-medium text-gray-500">Invited by</dt>
+              <dd class="text-base text-gray-900"><%= @invitation.inviter.email %></dd>
+            </div>
+            <div>
+              <dt class="text-sm font-medium text-gray-500">Expires</dt>
+              <dd class="text-base text-gray-900">
+                <% if @invitation.expires_at < 24.hours.from_now %>
+                  <span class="text-red-600 font-semibold">
+                    In <%= time_ago_in_words(@invitation.expires_at) %>
+                  </span>
+                <% else %>
+                  <%= @invitation.expires_at.strftime("%B %d, %Y at %I:%M %p") %>
+                <% end %>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <% if user_signed_in? %>
+          <% if current_user.email == @invitation.email %>
+            <div class="bg-green-50 border border-green-200 rounded p-4">
+              <p class="text-sm text-green-800">
+                You're signed in with the correct email address. Click below to accept the invitation.
+              </p>
+            </div>
+            <%= form_with url: accept_invitation_path(token: @invitation.token), method: :post, local: true do %>
+              <%= submit_tag "Accept Invitation", class: "w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
+            <% end %>
+          <% else %>
+            <div class="bg-yellow-50 border border-yellow-200 rounded p-4">
+              <p class="text-sm text-yellow-800">
+                This invitation was sent to <strong><%= @invitation.email %></strong>, but you're signed in as <strong><%= current_user.email %></strong>.
+              </p>
+              <p class="text-sm text-yellow-800 mt-2">
+                Please sign out and sign in with the correct email address to accept this invitation.
+              </p>
+            </div>
+            <div class="flex space-x-4">
+              <%= link_to "Sign Out", destroy_user_session_path, data: { turbo_method: :delete }, class: "flex-1 flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
+              <%= link_to "Cancel", root_path, class: "flex-1 flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
+            </div>
+          <% end %>
+        <% else %>
+          <div class="bg-blue-50 border border-blue-200 rounded p-4">
+            <p class="text-sm text-blue-800">
+              To accept this invitation, you need to sign in or create an account with the email address: <strong><%= @invitation.email %></strong>
+            </p>
+          </div>
+          <div class="space-y-4">
+            <%= link_to "Sign In", new_user_session_path, class: "w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
+            <%= link_to "Sign Up", new_user_registration_path, class: "w-full flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
